@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195535-E6FA-MoutsinasDemocracyCoefficientsBalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every weakly connected weighted simple directed graph $G$, does $\\eta_f(G)=\\eta_b(G)=1$ hold if and only if $d_i=\\delta_i$ at every vertex $i$?",
+          "title": "Moutsinas et al., Conjecture 3.6, second bullet on democracy coefficients and balance",
+          "value": "The conjecture asks whether two global coefficients detect the equality of the weighted in-degree and out-degree at every vertex."
+        },
+        "zh": {
+          "statement": "对每个弱连通的加权简单有向图 $G$，是否有 $\\eta_f(G)=\\eta_b(G)=1$ 当且仅当每个顶点 $i$ 都满足 $d_i=\\delta_i$？",
+          "title": "Moutsinas 等人猜想 3.6 第二条：民主系数与平衡",
+          "value": "该猜想检验两个全局系数能否判定每个顶点的加权入度与加权出度相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giannis Moutsinas",
+          "Choudhry Shuaib",
+          "Weisi Guo",
+          "Stephen Jarvis"
+        ],
+        "locator": "Conjecture 3.6, second bullet. arXiv v4, p. 9. Scientific Reports, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed the two-way claim and proved the implication from balance in Lemma 3.5, with proof in Appendix B of arXiv v4 and in the journal supplement. TrureTuring's pinned MoutsinasBalanceRefutation.result disproves the converse with a three-vertex weighted graph.",
+        "revision": "4add222734b440bc8afd330290d84d51bcb710a3",
+        "sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf"
+      },
+      "state": "preparing",
+      "target_digest": "df2901255a7a8c4682ea799ac45dbbf79c19de88b767844778994fcc461e29e9"
+    }
+  }
 }
