@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take a finite simple digraph with nonnegative real adjacency entries $a_{ij}$, where $a_{ij}>0$ is the weight of the arc $i\\to j$, and $a_{ii}=0$.",
+      "id": "weighted-graph-domain",
+      "lean_fragment": "(∀ i j, 0 ≤ A i j) → (∀ i, A i i = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Weak connectivity means connectivity after forgetting arc directions.",
+      "id": "weak-connectivity",
+      "lean_fragment": "(SimpleGraph.fromRel fun i j : Fin n => 0 < A i j).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$g$ has minimum Euclidean norm among the minimizers of $\\|(\\operatorname{diag}(d)-A)^{\\mathsf T}x-d\\|_2$.",
+      "id": "forward-levels",
+      "lean_fragment": "(∀ x, MoutsinasBalance.residual A g ≤ MoutsinasBalance.residual A x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gamma$ has minimum Euclidean norm among the minimizers of $\\|(\\operatorname{diag}(\\delta)-A)x-\\delta\\|_2$.",
+      "id": "backward-levels",
+      "lean_fragment": "MoutsinasBalance.IsForwardLevels Aᵀ γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $W=\\sum_{i,j}a_{ij}>0$, the coefficients are $\\eta_f=1-\\sum_{i,j}a_{ij}(g_j-g_i)/W$ and $\\eta_b=1-\\sum_{i,j}a_{ij}(\\gamma_i-\\gamma_j)/W$.",
+      "id": "weighted-democracy",
+      "lean_fragment": "1 - (∑ i, ∑ j, A i j * (g j - g i)) / MoutsinasBalance.totalWeight A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every weakly connected weighted simple directed graph $G$, does $\\eta_f(G)=\\eta_b(G)=1$ hold if and only if $d_i=\\delta_i$ at every vertex $i$?",
+      "id": "both-equalities-iff-balance",
+      "lean_fragment": "((MoutsinasBalance.forwardDemocracy A g = 1 ∧\n        MoutsinasBalance.forwardDemocracy Aᵀ γ = 1) ↔\n        ∀ i, MoutsinasBalance.inDegree A i = MoutsinasBalance.inDegree Aᵀ i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4add222734b440bc8afd330290d84d51bcb710a3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the full second bullet of Conjecture 3.6 for weakly connected weighted simple digraphs, with the minimum-norm forward and backward levels and the arc-weighted means.",
+      "credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis posed the exact two-coefficient conjecture in arXiv v4 (2020) and in the 2021 journal paper. Lemma 3.5 proves the implication from balance.",
+      "motivation": "The conjecture asks whether two quantities computed from weighted level differences determine whether all vertices of a digraph are balanced.",
+      "statement": "For every weakly connected weighted simple directed graph $G$, does $\\eta_f(G)=\\eta_b(G)=1$ hold if and only if $d_i=\\delta_i$ at every vertex $i$?",
+      "title": "Moutsinas et al., Conjecture 3.6, second bullet on democracy coefficients and balance"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表达猜想 3.6 第二条，沿用弱连通加权简单有向图、最小范数的双向层级向量以及按弧权计算的平均值。",
+      "credit": "Giannis Moutsinas、Choudhry Shuaib、Weisi Guo 和 Stephen Jarvis 在 2020 年 arXiv v4 及 2021 年期刊版提出双系数猜想。原文引理 3.5 证明平衡推出两个系数均为一。",
+      "motivation": "该猜想询问由加权层级差得到的两个全局系数能否判定有向图中各顶点的加权入度与出度是否相等。",
+      "statement": "对每个弱连通的加权简单有向图 $G$，是否有 $\\eta_f(G)=\\eta_b(G)=1$ 当且仅当每个顶点 $i$ 都满足 $d_i=\\delta_i$？",
+      "title": "Moutsinas 等人猜想 3.6 第二条：民主系数与平衡"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195535-E6FA-MoutsinasDemocracyCoefficientsBalance",
+  "review_scope": {
+    "boundary_cases": "Under nonnegative weights total weight zero forces the zero matrix. Both weighted numerators and all degrees vanish, so the Lean convention makes the equivalence true. The only connected edgeless graph is a singleton.",
+    "correspondence": {
+      "conclusion": "Both coefficients equal one if and only if the weighted in-degree equals the weighted out-degree at every vertex.",
+      "correspondence": "Use A for the forward operator and the transpose of A for the backward operator. Reindex the mean under transpose for the backward sign.",
+      "definitions": "Weighted adjacency, the two Laplacians, minimum Euclidean norm among least-squares solutions, and the arc-weighted mean agree with §§2–3.",
+      "hypotheses": "Finite weakly connected simple digraph with positive real weights on arcs, zero entries elsewhere and opposite arcs allowed.",
+      "reviewer": "site-review-pRCp-CYeAN4TBjIv0gQJM-m0ZnVRMz3Q_VV7k3ZyzZI",
+      "scope": "The entire second bullet. The first bullet states upper bounds and the appendix poses separate unweighted interval and equality questions.",
+      "source_statement": "Conjecture 3.6, second bullet, on p. 9 of arXiv:1908.04358v4 and p. 5 of the journal version."
+    },
+    "dependencies": "arXiv:1908.04358v4, pp. 5–9, and Scientific Reports 11, 13943 (2021), pp. 2–5. The target's Lean dependencies are Mathlib, pinned by the frozen environment.",
+    "domains": "All finite vertex sets up to relabeling by Fin n. All admissible nonnegative real matrices and both level vectors.",
+    "nonvacuity": "In finite-dimensional Euclidean space the image of the operator is closed. Project the degree vector onto that image, then project a preimage orthogonally off the kernel. This yields the unique minimum-norm least-squares solution. On the weakly connected example with rows (0,7,1), (6,0,0), (0,1,0), both minimum-norm level vectors equal (7,7,−14)/6 and the total weight is 15.",
+    "preparer": "site-publication-4add222734b440bc8afd330290d84d51bcb710a3",
+    "reviewer": "site-review-pRCp-CYeAN4TBjIv0gQJM-m0ZnVRMz3Q_VV7k3ZyzZI",
+    "source_sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf",
+    "target_digest": "df2901255a7a8c4682ea799ac45dbbf79c19de88b767844778994fcc461e29e9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giannis Moutsinas",
+      "Choudhry Shuaib",
+      "Weisi Guo",
+      "Stephen Jarvis"
+    ],
+    "locator": "Conjecture 3.6, second bullet. arXiv v4, p. 9. Scientific Reports, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed the two-way claim and proved the implication from balance in Lemma 3.5, with proof in Appendix B of arXiv v4 and in the journal supplement. TrureTuring's pinned MoutsinasBalanceRefutation.result disproves the converse with a three-vertex weighted graph.",
+    "revision": "4add222734b440bc8afd330290d84d51bcb710a3",
+    "sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf"
+  },
+  "source_digest": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf",
+  "sources": {
+    "README.md": {
+      "sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Matrix.Mul\n\nopen Matrix\n\n/-- The weighted in-degree at vertex `j`. -/\ndef MoutsinasBalance.inDegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) : ℝ :=\n  ∑ i, A i j\n\n/-- The in-degree Laplacian transposed, acting on forward levels. -/\ndef MoutsinasBalance.forwardOperator {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  (Matrix.diagonal (MoutsinasBalance.inDegree A) - A)ᵀ\n\n/-- The least-squares residual in Definition 3.1. -/\nnoncomputable def MoutsinasBalance.residual {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (x : Fin n → ℝ) : ℝ :=\n  ‖(WithLp.toLp 2 (MoutsinasBalance.forwardOperator A *ᵥ x - MoutsinasBalance.inDegree A) :\n    EuclideanSpace ℝ (Fin n))‖\n\n/-- A forward level vector has least Euclidean norm among least-squares minimizers. -/\ndef MoutsinasBalance.IsForwardLevels {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : Prop :=\n  (∀ x, MoutsinasBalance.residual A g ≤ MoutsinasBalance.residual A x) ∧\n    ∀ x, (∀ y, MoutsinasBalance.residual A x ≤ MoutsinasBalance.residual A y) →\n      ‖(WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))‖ ≤\n        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖\n\n/-- The sum of the arc weights. -/\ndef MoutsinasBalance.totalWeight {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ∑ i, ∑ j, A i j\n\n/-- The coefficient in Definition 3.2, with mean zero for an empty arc set.\nApply it to the transpose for backward levels. -/\nnoncomputable def MoutsinasBalance.forwardDemocracy {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : ℝ :=\n  1 - (∑ i, ∑ j, A i j * (g j - g i)) / MoutsinasBalance.totalWeight A\n\n/-- Connectivity of the undirected graph underlying the positive arcs. -/\ndef MoutsinasBalance.WeaklyConnected {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (SimpleGraph.fromRel fun i j : Fin n => 0 < A i j).Connected\n\n/-- Moutsinas et al., Conjecture 3.6, second bullet. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), (∀ i j, 0 ≤ A i j) → (∀ i, A i i = 0) →\n    MoutsinasBalance.WeaklyConnected A →\n    ∀ g γ, MoutsinasBalance.IsForwardLevels A g → MoutsinasBalance.IsForwardLevels Aᵀ γ →\n      ((MoutsinasBalance.forwardDemocracy A g = 1 ∧\n        MoutsinasBalance.forwardDemocracy Aᵀ γ = 1) ↔\n        ∀ i, MoutsinasBalance.inDegree A i = MoutsinasBalance.inDegree Aᵀ i)\n",
+    "state": "preparing",
+    "target_digest": "df2901255a7a8c4682ea799ac45dbbf79c19de88b767844778994fcc461e29e9"
+  },
+  "target_id": "proposition"
+}
