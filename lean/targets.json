@@ -24,6 +24,30 @@
           "value": "该猜想检验两个全局系数能否判定每个顶点的加权入度与加权出度相等。"
         }
       },
+      "review": {
+        "boundary_cases": "Under nonnegative weights total weight zero forces the zero matrix. Both weighted numerators and all degrees vanish, so the Lean convention makes the equivalence true. The only connected edgeless graph is a singleton.",
+        "correspondence": {
+          "conclusion": "Both coefficients equal one if and only if the weighted in-degree equals the weighted out-degree at every vertex.",
+          "correspondence": "Use A for the forward operator and the transpose of A for the backward operator. Reindex the mean under transpose for the backward sign.",
+          "definitions": "Weighted adjacency, the two Laplacians, minimum Euclidean norm among least-squares solutions, and the arc-weighted mean agree with §§2–3.",
+          "hypotheses": "Finite weakly connected simple digraph with positive real weights on arcs, zero entries elsewhere and opposite arcs allowed.",
+          "reviewer": "site-review-pRCp-CYeAN4TBjIv0gQJM-m0ZnVRMz3Q_VV7k3ZyzZI",
+          "scope": "The entire second bullet. The first bullet states upper bounds and the appendix poses separate unweighted interval and equality questions.",
+          "source_statement": "Conjecture 3.6, second bullet, on p. 9 of arXiv:1908.04358v4 and p. 5 of the journal version."
+        },
+        "dependencies": "arXiv:1908.04358v4, pp. 5–9, and Scientific Reports 11, 13943 (2021), pp. 2–5. The target's Lean dependencies are Mathlib, pinned by the frozen environment.",
+        "domains": "All finite vertex sets up to relabeling by Fin n. All admissible nonnegative real matrices and both level vectors.",
+        "evidence": {
+          "audit_sha256": "cf77232187dd7eff61bf74ad0c7e3130966bc00d0d68e9584b9cbc332b8bcc24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13fffe6a93ae325decff41ff2b75328a747af933df6455d97601cc5762e7e967"
+        },
+        "nonvacuity": "In finite-dimensional Euclidean space the image of the operator is closed. Project the degree vector onto that image, then project a preimage orthogonally off the kernel. This yields the unique minimum-norm least-squares solution. On the weakly connected example with rows (0,7,1), (6,0,0), (0,1,0), both minimum-norm level vectors equal (7,7,−14)/6 and the total weight is 15.",
+        "preparer": "site-publication-4add222734b440bc8afd330290d84d51bcb710a3",
+        "reviewer": "site-review-pRCp-CYeAN4TBjIv0gQJM-m0ZnVRMz3Q_VV7k3ZyzZI",
+        "source_sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf",
+        "target_digest": "df2901255a7a8c4682ea799ac45dbbf79c19de88b767844778994fcc461e29e9"
+      },
       "source": {
         "authors": [
           "Giannis Moutsinas",
@@ -37,7 +61,7 @@
         "revision": "4add222734b440bc8afd330290d84d51bcb710a3",
         "sha256": "24d04b5c01337c3cb5e0d58239bea6a4371077f7cb9c9ce9eaf4866ee745dfdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df2901255a7a8c4682ea799ac45dbbf79c19de88b767844778994fcc461e29e9"
     }
   }
